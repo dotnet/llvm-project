@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Condition="'$(Configuration)' == 'Release'" Include="Microsoft.NETCore.Runtime.JIT.Tools\Microsoft.NETCore.Runtime.JIT.Tools.builds" />
+    <ProjectReference Condition="'$(Configuration)' == 'Release'" Include="Microsoft.NETCore.CoreDisTools\Microsoft.NETCore.CoreDisTools.builds" />
   </ItemGroup>
 
   <!-- Generate a version.txt file we include in our packages

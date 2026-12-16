@@ -1,0 +1,15 @@
+InitDisasm
+InitBufferedDisasm
+NewDisasm
+FinishDisasm
+InitBufferedDiffer
+NewDiffer
+NewDiffer2
+FinishDiff
+DisasmInstruction
+DumpInstruction
+NearDiffCodeBlocks
+DumpCodeBlock
+DumpDiffBlocks
+GetOutputBuffer
+ClearOutputBuffer
