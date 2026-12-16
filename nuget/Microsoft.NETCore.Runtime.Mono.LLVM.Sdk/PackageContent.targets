@@ -1,0 +1,51 @@
+<Project>
+
+  <!-- Shared by the release and debug Sdk packages. -->
+
+  <PropertyGroup>
+    <!-- Produce a symbols package with the native symbol files, which are excluded from the main package. -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <!-- Some of the deeply nested clang headers exceed NuGet's recommended path length in the linux-musl packages. -->
+    <NoWarn>$(NoWarn);NU5123</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_LLVMTool Include="llvm-config;llvm-dis;llvm-tblgen" />
+    <PackageSymbolFile Include="@(_LLVMTool->'$(_LLVMInstallDir)\bin\%(Identity)$(SymbolFileExtension)')" />
+    <PackageSymbolFile Include="$(_LibCxxInstallDir)\lib\*.dbg"
+                       Condition="'$(TargetsLinux)' == 'true'"
+                       PackageFolder="lib" />
+  </ItemGroup>
+
+  <Target Name="AddPackageContent">
+    <ItemGroup>
+      <!-- Pack appends the %(RecursiveDir) of wildcard items to their PackagePath. -->
+      <Content Include="$(RepoRoot)clang\bindings\python\clang\**"
+               PackagePath="bindings/python/clang/" />
+      <Content Include="@(_LLVMTool->'$(_LLVMInstallDir)\bin\%(Identity)$(ExeSuffix)')"
+               PackagePath="tools/$(PackageRID)/bin/" />
+      <Content Include="$(_LLVMInstallDir)\bin\libclang.dll"
+               Condition="'$(TargetsWindows)' == 'true'"
+               PackagePath="tools/$(PackageRID)/bin/" />
+      <Content Include="$(_LLVMInstallDir)\lib\**"
+               Exclude="$(_LLVMInstallDir)\lib\libclang*.a;$(_LLVMInstallDir)\lib\cmake\lld\**"
+               Condition="'$(TargetsUnix)' == 'true'"
+               PackagePath="tools/$(PackageRID)/lib/" />
+      <Content Include="$(_LLVMInstallDir)\lib\**"
+               Exclude="$(_LLVMInstallDir)\lib\clang*.lib;$(_LLVMInstallDir)\lib\clang*.pdb;$(_LLVMInstallDir)\lib\lld*.lib;$(_LLVMInstallDir)\lib\lld*.pdb"
+               Condition="'$(TargetsWindows)' == 'true'"
+               PackagePath="tools/$(PackageRID)/lib/" />
+      <Content Include="$(_LLVMInstallDir)\include\**"
+               Exclude="$(_LLVMInstallDir)\include\clang-tidy\**;$(_LLVMInstallDir)\include\lld\**"
+               PackagePath="tools/$(PackageRID)/include/" />
+      <Content Include="$(_LibCxxInstallDir)\lib\*"
+               Exclude="$(_LibCxxInstallDir)\lib\libc++.so.1;$(_LibCxxInstallDir)\lib\libc++abi.so.1;$(_LibCxxInstallDir)\lib\*.dbg"
+               Condition="'$(TargetsLinux)' == 'true'"
+               PackagePath="tools/$(PackageRID)/lib/" />
+      <Content Include="$(_LibCxxInstallDir)\include\**"
+               Condition="'$(TargetsLinux)' == 'true'"
+               PackagePath="tools/$(PackageRID)/include/" />
+    </ItemGroup>
+  </Target>
+
+</Project>

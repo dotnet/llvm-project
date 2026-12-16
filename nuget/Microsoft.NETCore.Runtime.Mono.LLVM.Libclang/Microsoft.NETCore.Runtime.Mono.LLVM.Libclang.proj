@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+  <PropertyGroup>
+    <PackageDescription>The libclang library and Python bindings.</PackageDescription>
+    <IsShippingPackage>false</IsShippingPackage>
+  </PropertyGroup>
+
+  <Target Name="AddPackageContent">
+    <ItemGroup>
+      <!-- Pack appends the %(RecursiveDir) of wildcard items to their PackagePath. -->
+      <Content Include="$(RepoRoot)clang\bindings\python\clang\**"
+               PackagePath="tools/bindings/python/clang/" />
+      <Content Include="$(_LLVMInstallDir)\bin\libclang.dll"
+               Condition="'$(TargetsWindows)' == 'true'"
+               PackagePath="tools/" />
+      <Content Include="$(_LLVMInstallDir)\lib\libclang.dylib"
+               Condition="'$(TargetsOSX)' == 'true'"
+               PackagePath="tools/" />
+      <Content Include="$(_LLVMInstallDir)\lib\libclang.so"
+               Condition="'$(TargetsLinux)' == 'true' or '$(TargetsFreeBSD)' == 'true'"
+               PackagePath="tools/" />
+      <Content Include="$(_LibCxxInstallDir)\lib\libc++.so.1;
+                        $(_LibCxxInstallDir)\lib\libc++abi.so.1"
+               Condition="'$(TargetsLinux)' == 'true'"
+               PackagePath="tools/" />
+      <Content Include="$(_LLVMInstallDir)\lib\clang\$(LLVMVersionShort)\include\**"
+               PackagePath="tools/include/" />
+    </ItemGroup>
+  </Target>
+
+</Project>

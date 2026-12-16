@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+  <PropertyGroup>
+    <PackageDescription>Tools such as FileCheck and llvm-mca used for testing the .NET JIT compiler. Internal implementation package not meant for direct consumption.  Please do not reference directly.</PackageDescription>
+  </PropertyGroup>
+
+  <Target Name="AddPackageContent">
+    <ItemGroup>
+      <Content Include="$(_LLVMInstallDir)\bin\llvm-mca$(ExeSuffix);
+                        $(_LLVMInstallDir)\bin\FileCheck$(ExeSuffix)"
+               PackagePath="runtimes/$(PackageRID)/native/" />
+      <Content Include="$(_LLVMInstallDir)\bin\llvm-dwarfdump"
+               Condition="'$(TargetsUnix)' == 'true'"
+               PackagePath="runtimes/$(PackageRID)/native/" />
+      <Content Include="$(_LibCxxInstallDir)\lib\libc++.so.1;
+                        $(_LibCxxInstallDir)\lib\libc++abi.so.1"
+               Condition="'$(TargetsLinux)' == 'true'"
+               PackagePath="runtimes/$(PackageRID)/native/" />
+    </ItemGroup>
+  </Target>
+
+</Project>

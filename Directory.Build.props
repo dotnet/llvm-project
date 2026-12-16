@@ -6,5 +6,10 @@
   <PropertyGroup>
     <!-- we're not building all of llvm for now in source build, just jittools -->
     <BuildJitToolsOnly Condition="'$(BuildJitToolsOnly)' == '' and '$(DotNetBuildSourceOnly)' == 'true'">true</BuildJitToolsOnly>
+    <PackageLicenseFile>LICENSE.TXT</PackageLicenseFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(RepoRoot)LICENSE.TXT" Pack="true" PackagePath="/" />
+  </ItemGroup>
 </Project>
