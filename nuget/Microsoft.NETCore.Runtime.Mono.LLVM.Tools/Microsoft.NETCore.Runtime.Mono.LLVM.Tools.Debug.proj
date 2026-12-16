@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+  <PropertyGroup>
+    <PackageDescription>The llvm-as, llc and opt tools, used by the Mono .NET Core runtime in LLVM AOT mode (Debug runtime).</PackageDescription>
+  </PropertyGroup>
+
+  <Import Project="PackageContent.targets" />
+
+</Project>

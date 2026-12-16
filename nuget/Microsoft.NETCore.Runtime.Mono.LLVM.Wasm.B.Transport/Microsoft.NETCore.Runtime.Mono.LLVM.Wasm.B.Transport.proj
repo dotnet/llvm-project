@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+  <PropertyGroup>
+    <PackageDescription>Clang compiler and tools, used by the Mono .NET Core runtime to target WASI (Part 2).</PackageDescription>
+    <IsShippingPackage>false</IsShippingPackage>
+    <!-- Produce a symbols package with the native symbol files, which are excluded from the main package. -->
+    <IncludeSymbols>true</IncludeSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_LLVMTool Include="ar;c++filt;count;llc;llvm-ar;llvm-as;llvm-config;llvm-cxxfilt;llvm-dis;llvm-dwarfdump;llvm-mc;llvm-mca;
+                        llvm-nm;llvm-objcopy;llvm-objdump;llvm-PerfectShuffle;llvm-ranlib;llvm-size;llvm-strings;llvm-strip;llvm-tblgen;
+                        nm;not;objcopy;objdump;opt;ranlib;size;strings;strip;yaml-bench;FileCheck" />
+    <_LLVMToolWithSymbolFile Include="count;llc;llvm-ar;llvm-as;llvm-config;llvm-cxxfilt;llvm-dis;llvm-dwarfdump;llvm-mc;llvm-mca;
+                                      llvm-nm;llvm-objcopy;llvm-objdump;llvm-PerfectShuffle;llvm-size;llvm-strings;llvm-tblgen;
+                                      not;opt;yaml-bench" />
+    <_LLVMToolWithSymbolFile Include="FileCheck" Condition="'$(TargetsWindows)' == 'true'" />
+    <PackageSymbolFile Include="@(_LLVMToolWithSymbolFile->'$(_LLVMInstallDir)\bin\%(Identity)$(SymbolFileExtension)')" />
+  </ItemGroup>
+
+  <Target Name="AddPackageContent">
+    <ItemGroup>
+      <Content Include="@(_LLVMTool->'$(_LLVMInstallDir)\bin\%(Identity)$(ExeSuffix)')"
+               PackagePath="tools/$(PackageRID)/bin/" />
+      <Content Include="$(_LLVMInstallDir)\bin\git-clang-format;
+                        $(_LLVMInstallDir)\bin\run-clang-tidy"
+               PackagePath="tools/$(PackageRID)/bin/" />
+      <!-- Pack appends the %(RecursiveDir) of wildcard items to their PackagePath. -->
+      <Content Include="$(_LLVMInstallDir)\share\**"
+               PackagePath="tools/$(PackageRID)/share/" />
+      <Content Include="$(_LLVMInstallDir)\lib\clang\**"
+               PackagePath="tools/$(PackageRID)/lib/clang/" />
+      <Content Include="$(_LLVMInstallDir)\lib\cmake\**"
+               PackagePath="tools/$(PackageRID)/lib/cmake/" />
+      <Content Include="$(_LLVMInstallDir)\lib\libLLVM*.a"
+               Condition="'$(TargetsUnix)' == 'true'"
+               PackagePath="tools/$(PackageRID)/lib/" />
+      <Content Include="$(_LLVMInstallDir)\lib\LLVM*.lib"
+               Condition="'$(TargetsWindows)' == 'true'"
+               PackagePath="tools/$(PackageRID)/lib/" />
+      <Content Include="$(_LibCxxInstallDir)\lib\libc++.so.1;
+                        $(_LibCxxInstallDir)\lib\libc++abi.so.1"
+               Condition="'$(TargetsLinux)' == 'true'"
+               PackagePath="tools/$(PackageRID)/lib/" />
+    </ItemGroup>
+  </Target>
+
+</Project>

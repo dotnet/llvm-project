@@ -277,6 +277,23 @@
   <Target Name="Restore" />
   <Target Name="Test" />
   <Target Name="Pack" DependsOnTargets="Build">
-    <MSBuild Projects="nuget/packages.builds" Targets="Build" />
+    <ItemGroup Condition="'$(BuildJitToolsOnly)' != 'true' and '$(Configuration)' == 'Release'">
+      <_PackageProject Include="nuget\Microsoft.NETCore.Runtime.Mono.LLVM.Libclang\Microsoft.NETCore.Runtime.Mono.LLVM.Libclang.proj" />
+      <_PackageProject Include="nuget\Microsoft.NETCore.Runtime.Mono.LLVM.Sdk\Microsoft.NETCore.Runtime.Mono.LLVM.Sdk.proj" />
+      <_PackageProject Include="nuget\Microsoft.NETCore.Runtime.Mono.LLVM.Tools\Microsoft.NETCore.Runtime.Mono.LLVM.Tools.proj" />
+      <_PackageProject Include="nuget\Microsoft.NETCore.Runtime.Mono.LLVM.Wasm.A.Transport\Microsoft.NETCore.Runtime.Mono.LLVM.Wasm.A.Transport.proj" />
+      <_PackageProject Include="nuget\Microsoft.NETCore.Runtime.Mono.LLVM.Wasm.B.Transport\Microsoft.NETCore.Runtime.Mono.LLVM.Wasm.B.Transport.proj" />
+      <_PackageProject Include="nuget\Microsoft.NETCore.Runtime.Wasm.LLVM.Transport\Microsoft.NETCore.Runtime.Wasm.LLVM.Transport.proj" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(BuildJitToolsOnly)' != 'true' and '$(Configuration)' == 'Debug'">
+      <_PackageProject Include="nuget\Microsoft.NETCore.Runtime.Mono.LLVM.Sdk\Microsoft.NETCore.Runtime.Mono.LLVM.Sdk.Debug.proj" />
+      <_PackageProject Include="nuget\Microsoft.NETCore.Runtime.Mono.LLVM.Tools\Microsoft.NETCore.Runtime.Mono.LLVM.Tools.Debug.proj" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(Configuration)' == 'Release'">
+      <_PackageProject Include="nuget\Microsoft.NETCore.Runtime.JIT.Tools\Microsoft.NETCore.Runtime.JIT.Tools.proj" />
+    </ItemGroup>
+
+    <MSBuild Projects="@(_PackageProject)" Targets="Restore" Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+    <MSBuild Projects="@(_PackageProject)" Targets="Pack" />
   </Target>
 </Project>

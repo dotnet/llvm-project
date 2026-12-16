@@ -5,7 +5,4 @@
     <PreReleaseVersionLabel>alpha</PreReleaseVersionLabel>
     <PreReleaseVersionIteration>1</PreReleaseVersionIteration>
   </PropertyGroup>
-  <PropertyGroup>
-    <MicrosoftDotNetBuildTasksPackagingVersion>12.0.0-beta.26612.1</MicrosoftDotNetBuildTasksPackagingVersion>
-  </PropertyGroup>
 </Project>

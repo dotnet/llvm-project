@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.Build.NoTargets">
+
+  <PropertyGroup>
+    <PackageDescription>Clang compiler and tools, used by the Mono .NET Core runtime to target WASI (Part 1).</PackageDescription>
+    <IsShippingPackage>false</IsShippingPackage>
+    <!-- Produce a symbols package with the native symbol files, which are excluded from the main package. -->
+    <IncludeSymbols>true</IncludeSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_LLVMTool Include="clang;clang++;clang-apply-replacements;clang-cl;clang-cpp;clang-format;clang-tidy;ld.lld;ld64.lld;lld;lld-link;wasm-ld" />
+    <_LLVMTool Include="clang-$(LLVMVersionShort)" Condition="'$(TargetsUnix)' == 'true'" />
+    <_LLVMToolWithSymbolFile Include="clang-apply-replacements;clang-format;clang-tidy;lld" />
+    <_LLVMToolWithSymbolFile Include="clang" Condition="'$(TargetsWindows)' == 'true'" />
+    <_LLVMToolWithSymbolFile Include="clang-$(LLVMVersionShort)" Condition="'$(TargetsUnix)' == 'true'" />
+    <PackageSymbolFile Include="@(_LLVMToolWithSymbolFile->'$(_LLVMInstallDir)\bin\%(Identity)$(SymbolFileExtension)')" />
+  </ItemGroup>
+
+  <Target Name="AddPackageContent">
+    <ItemGroup>
+      <Content Include="@(_LLVMTool->'$(_LLVMInstallDir)\bin\%(Identity)$(ExeSuffix)')"
+               PackagePath="tools/$(PackageRID)/bin/" />
+    </ItemGroup>
+  </Target>
+
+</Project>

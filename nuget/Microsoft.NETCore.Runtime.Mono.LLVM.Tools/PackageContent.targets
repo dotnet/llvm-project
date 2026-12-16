@@ -1,0 +1,26 @@
+<Project>
+
+  <!-- Shared by the release and debug Tools packages. -->
+
+  <PropertyGroup>
+    <!-- Produce a symbols package with the native symbol files, which are excluded from the main package. -->
+    <IncludeSymbols>true</IncludeSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_LLVMTool Include="llc;llvm-as;opt" />
+    <PackageSymbolFile Include="@(_LLVMTool->'$(_LLVMInstallDir)\bin\%(Identity)$(SymbolFileExtension)')" />
+  </ItemGroup>
+
+  <Target Name="AddPackageContent">
+    <ItemGroup>
+      <Content Include="@(_LLVMTool->'$(_LLVMInstallDir)\bin\%(Identity)$(ExeSuffix)')"
+               PackagePath="tools/$(PackageRID)/bin/" />
+      <Content Include="$(_LibCxxInstallDir)\lib\libc++.so.1;
+                        $(_LibCxxInstallDir)\lib\libc++abi.so.1"
+               Condition="'$(TargetsLinux)' == 'true'"
+               PackagePath="tools/$(PackageRID)/lib/" />
+    </ItemGroup>
+  </Target>
+
+</Project>
