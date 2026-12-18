@@ -146,6 +146,11 @@ stages:
         pool:
           vmImage: macos-15
         steps:
+        - checkout: self
+          clean: true
+          fetchDepth: 2
+          fetchTags: false
+
         - bash: |
             set -ex
             git clean -ffdx
