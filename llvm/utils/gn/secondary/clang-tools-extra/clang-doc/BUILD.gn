@@ -2,7 +2,6 @@ static_library("clang-doc") {
   output_name = "clangDoc"
   configs += [ "//llvm/utils/gn/build:clang_code" ]
   deps = [
-    "markdown",
     "support",
     "//clang/lib/AST",
     "//clang/lib/ASTMatchers",
@@ -21,14 +20,13 @@ static_library("clang-doc") {
     "BitcodeReader.cpp",
     "BitcodeWriter.cpp",
     "ClangDoc.cpp",
+    "ClangDocExecutor.cpp",
     "Generators.cpp",
     "HTMLGenerator.cpp",
     "JSONGenerator.cpp",
     "MDGenerator.cpp",
-    "MDMustacheGenerator.cpp",
     "Mapper.cpp",
     "Representation.cpp",
     "Serialize.cpp",
-    "YAMLGenerator.cpp",
   ]
 }
