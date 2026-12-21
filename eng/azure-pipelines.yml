@@ -142,15 +142,10 @@ extends:
                 displayName: 'Clean up working directory'
 
               - bash: |
-                  ./build.sh --ci --restore --build --pack --arch ${{ buildjob.arch }} --configuration $(_BuildConfig) $(_InternalBuildArgs) ${{ buildjob.ClangBinDirArg }} ${{ buildjob.ClangTargetArg }} ${{ buildjob.ExtraArgs }}
+                  ./build.sh --ci --restore --build --pack --publish --arch ${{ buildjob.arch }} --configuration $(_BuildConfig) $(_InternalBuildArgs) ${{ buildjob.ClangBinDirArg }} ${{ buildjob.ClangTargetArg }} ${{ buildjob.ExtraArgs }} /p:AssetManifestOS=${{ buildjob.assetManifestOS }} /p:PlatformName=${{ buildjob.arch }}
                 displayName: 'Build and package'
                 env:
                   ROOTFS_DIR: ${{ buildjob.rootfs }}
-
-              - bash: |
-                  ./eng/common/build.sh --ci --restore --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=${{ buildjob.assetManifestOS }} /p:PlatformName=${{ buildjob.arch }} --projects $(Build.SourcesDirectory)/llvm.proj
-                displayName: Publish packages
-                condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
 
           ############ MACOS BUILD ############
           - ${{ each buildjob in parameters.macBuilds }}:
@@ -178,13 +173,8 @@ extends:
                 displayName: 'Clean up working directory'
 
               - bash: |
-                  ./build.sh --ci --restore --build --pack --arch ${{ buildjob.arch }} --configuration $(_BuildConfig) ${{ buildjob.ClangTargetArg }} $(_InternalBuildArgs)
+                  ./build.sh --ci --restore --build --pack --publish --arch ${{ buildjob.arch }} --configuration $(_BuildConfig) ${{ buildjob.ClangTargetArg }} $(_InternalBuildArgs) /p:AssetManifestOS=osx /p:PlatformName=${{ buildjob.arch }}
                 displayName: 'Build and package'
-
-              - bash: |
-                  ./eng/common/build.sh --ci --restore --publish --configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=osx /p:PlatformName=${{ buildjob.arch }} --projects $(Build.SourcesDirectory)/llvm.proj
-                displayName: Publish packages
-                condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
 
           ############ WINDOWS BUILD ############
           - ${{ each buildjob in parameters.windowsBuilds }}:
@@ -217,12 +207,8 @@ extends:
               - powershell: eng\build.ps1 -ci -restore -build -arch x64 -configuration $(_BuildConfig) $(_InternalBuildArgs) /p:BuildLLVMTableGenOnly=true
                 displayName: 'Build host llvm-tblgen for cross-compiling'
 
-              - powershell: eng\build.ps1 -ci -restore -build -pack -arch ${{ buildjob.arch }} -configuration $(_BuildConfig) $(_InternalBuildArgs) /p:NativeTablegenDir=$(Build.SourcesDirectory)\artifacts\obj\BuildRoot-x64\bin
+              - powershell: eng\build.ps1 -ci -restore -build -pack -publish -arch ${{ buildjob.arch }} -configuration $(_BuildConfig) $(_InternalBuildArgs) /p:NativeTablegenDir=$(Build.SourcesDirectory)\artifacts\obj\BuildRoot-x64\bin /p:AssetManifestOS=$(_BuildConfig)-win /p:PlatformName=${{ buildjob.arch }}
                 displayName: 'Build and package'
-
-              - powershell: eng\common\build.ps1 -ci -restore -publish -configuration $(_BuildConfig) $(_InternalBuildArgs) /p:AssetManifestOS=$(_BuildConfig)-win /p:PlatformName=${{ buildjob.arch }} -projects $(Build.SourcesDirectory)\llvm.proj
-                displayName: Publish packages
-                condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
 
     ############ POST BUILD ARCADE LOGIC ############
     - template: /eng/common/templates-official/post-build/post-build.yml@self
