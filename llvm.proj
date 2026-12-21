@@ -114,6 +114,7 @@
     <_LLVMBuildArgs Condition="'$(BuildOS)' == 'Linux' and '$(ROOTFS_DIR)' != ''" Include='-DZLIB_INCLUDE_DIR=$(ROOTFS_DIR)/usr/include' />
     <_LLVMBuildArgs Condition="'$(BuildOS)' == 'Windows_NT'" Include='-DLLVM_ENABLE_ZLIB=OFF' />
     <_LLVMBuildArgs Include='-DLLVM_ENABLE_PROJECTS="lld%3Bclang%3Bclang-tools-extra"' />
+    <_LLVMBuildArgs Include='-DCLANG_ENABLE_CIR=OFF' />
     <_LLVMBuildArgs Include='-DLLVM_BUILD_TOOLS:BOOL=ON' />
     <_LLVMBuildArgs Include='-DLLVM_INSTALL_UTILS:BOOL=ON' />
     <_LLVMBuildArgs Include="-DLLVM_INCLUDE_UTILS:BOOL=ON" />

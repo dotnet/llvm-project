@@ -7,7 +7,7 @@
                 "type": "git",
                 "git": {
                     "repositoryUrl": "https://github.com/llvm/llvm-project",
-                    "commitHash": "ea7d852a70e8bdfaf601d6626a760f9771b2c4b4"
+                    "commitHash": "57e4f60633e86b57c995d8415ee79b26f9f30c7c"
                 }
             },
             "developmentDependency": false

@@ -370,14 +370,16 @@ MonoException::PrepareMonoLSDA(EHInfo *info)
 void
 MonoException::EmitFnStart(void)
 {
-  if (DisableGNUEH && Asm->MAI.getExceptionHandlingType() == ExceptionHandling::ARM)
+  if (DisableGNUEH &&
+      Asm->getModuleExceptionModel() == ExceptionHandling::ARM)
     static_cast<ARMTargetStreamer*>(Asm->OutStreamer->getTargetStreamer())->emitFnStart();
 }
 
 void
 MonoException::EmitFnEnd(void)
 {
-  if (DisableGNUEH && Asm->MAI.getExceptionHandlingType() == ExceptionHandling::ARM)
+  if (DisableGNUEH &&
+      Asm->getModuleExceptionModel() == ExceptionHandling::ARM)
     static_cast<ARMTargetStreamer*>(Asm->OutStreamer->getTargetStreamer())->emitFnEnd();
 }
 
